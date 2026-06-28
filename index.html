@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OV4 Legends: De Heldenreis · Logic Connections</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #B100FF;
+      --pink: #FF2EB3;
+      --blue: #00AFFF;
+      --dark: #0a0a0f;
+      --dark2: #12121a;
+      --dark3: #1a1a2e;
+      --card: #16162a;
+      --text: #e8e8f0;
+      --muted: #8888aa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, rgba(177,0,255,0.18) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 80%, rgba(0,175,255,0.12) 0%, transparent 50%),
+                  var(--dark);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(177,0,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(177,0,255,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .brand-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(0,175,255,0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 7vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--purple), var(--pink), var(--blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .global-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .stat-pill {
+      background: var(--card);
+      border: 1px solid rgba(177,0,255,0.3);
+      border-radius: 2rem;
+      padding: 0.6rem 1.4rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+    }
+
+    .stat-pill span { color: var(--purple); font-weight: 900; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+    /* SECTIONS */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-label {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 900;
+      margin-bottom: 3rem;
+      color: var(--text);
+    }
+
+    .section-title em {
+      font-style: normal;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--purple), var(--blue));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      background: var(--card);
+      border: 1px solid rgba(177,0,255,0.2);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .timeline-item:hover {
+      border-color: var(--purple);
+      transform: translateX(4px);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.6rem;
+      top: 1.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 12px var(--purple);
+    }
+
+    .timeline-ts {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      color: var(--blue);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-chapter {
+      font-size: 0.7rem;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-item h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* SQUAD GRID */
+    .squad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid rgba(177,0,255,0.2);
+      border-radius: 1.2rem;
+      padding: 1.8rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--pink), var(--blue));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+
+    .hero-card:hover {
+      border-color: var(--purple);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(177,0,255,0.2);
+    }
+
+    .hero-card:hover::before { transform: scaleX(1); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      box-shadow: 0 0 16px rgba(177,0,255,0.4);
+      flex-shrink: 0;
+    }
+
+    .card-name { font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .card-class { font-size: 0.8rem; color: var(--pink); margin-top: 0.2rem; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+      background: rgba(177,0,255,0.15);
+      border: 1px solid rgba(177,0,255,0.4);
+      color: var(--purple);
+      margin-bottom: 1rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .stats-block { margin-bottom: 1.2rem; }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      width: 130px;
+      flex-shrink: 0;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .stat-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      transition: width 1s ease;
+    }
+
+    .stat-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      color: var(--blue);
+      width: 28px;
+      text-align: right;
+    }
+
+    .lore {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      border-left: 2px solid var(--purple);
+      padding-left: 0.8rem;
+      margin-top: 0.8rem;
+    }
+
+    .quest {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--blue);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .quest::before { content: '⚡'; flex-shrink: 0; }
+
+    /* RULES */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .rule-card {
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border-left: 4px solid var(--blue);
+    }
+
+    .rule-card.purple { border-color: var(--purple); }
+    .rule-card.pink { border-color: var(--pink); }
+
+    .rule-id {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .rule-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .rule-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+
+    /* REWARDS */
+    .rewards-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .reward-card {
+      flex: 1;
+      min-width: 200px;
+      background: var(--card);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .reward-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .reward-xp {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .reward-title { font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(177,0,255,0.15);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(177,0,255,0.3), transparent);
+      margin: 0 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .squad-grid { grid-template-columns: 1fr; }
+      .global-stats { gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="brand-tag">Logic Connections · VTI Oostende · 2025–2026</div>
+  <h1 class="hero-title">OV4 Legends<br>De Heldenreis</h1>
+  <p class="hero-subtitle">Level 71 bereikt · Missie Volbracht</p>
+  <div class="global-stats">
+    <div class="stat-pill">Level <span>71</span></div>
+    <div class="stat-pill"><span>5</span> Hoofdstukken</div>
+    <div class="stat-pill">Status <span>✓ Volbracht</span></div>
+  </div>
+  <div class="scroll-hint">↓ Scroll om de reis te bekijken</div>
+</div>
+
+<!-- TIJDLIJN -->
+<section>
+  <div class="section-label">De Reis</div>
+  <h2 class="section-title">Vijf <em>Hoofdstukken</em></h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-ts">01:24</div>
+      <div class="timeline-chapter">Hoofdstuk 1</div>
+      <h3>De Helden: De Elite Squad</h3>
+      <p>Introductie van de vijf leerlingen als unieke karakter-archetypen. Elk met eigen krachten, stijl en missie.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-ts">04:12</div>
+      <div class="timeline-chapter">Hoofdstuk 2</div>
+      <h3>De Beproevingen: De Eerste Vonk</h3>
+      <p>Het gevecht met het metaal, geduld bij het vijlen en de wetten van de werkplaats. Hier werd de basis gelegd.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-ts">05:00</div>
+      <div class="timeline-chapter">Hoofdstuk 3</div>
+      <h3>De Basis: Elektriciteit</h3>
+      <p>De logica van de stroomkring. Alles of niets — en veiligheid als absolute wet. Geen compromissen.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-ts">06:59</div>
+      <div class="timeline-chapter">Hoofdstuk 4 · Climax</div>
+      <h3>🏁 De Green Gokart</h3>
+      <p>De ultieme baas van het level. Een massale teamprestatie met pure energie. Het moment waarop alles klikte.</p>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-ts">07:48</div>
+      <div class="timeline-chapter">Hoofdstuk 5 · Einde</div>
+      <h3>De Terugkeer: De Laatste Naam Tag</h3>
+      <p>De aluminium name tag als de ultieme save state. Bewijs van groei — gemaakt met eigen handen.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SQUAD -->
+<section>
+  <div class="section-label">De Elite Squad</div>
+  <h2 class="section-title">Vijf <em>Helden</em></h2>
+  <div class="squad-grid">
+
+    <!-- JUAN -->
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="avatar">J</div>
+        <div>
+          <div class="card-name">Juan</div>
+          <div class="card-class">De Gereedschapsheld</div>
+        </div>
+      </div>
+      <div class="badge">🏅 Gereedschapsheld</div>
+      <div class="stats-block">
+        <div class="stat-row">
+          <span class="stat-label">Tool Logic</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          <span class="stat-val">100</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Problem Solving</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
+          <span class="stat-val">85</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Helpfulness</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:85%"></div></div>
+          <span class="stat-val">85</span>
+        </div>
+      </div>
+      <div class="lore">Snapt blindelings dat stroom als water werkt. Groeide extreem sterk in de vroege levels.</div>
+      <div class="quest">Motivatie-meter langer volhouden & team-communicatie</div>
+    </div>
+
+    <!-- SAM -->
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="avatar" style="background: linear-gradient(135deg, #00AFFF, #B100FF)">S</div>
+        <div>
+          <div class="card-name">Sam</div>
+          <div class="card-class">Theoretische Storm</div>
+        </div>
+      </div>
+      <div class="badge">⚡ Precision Spark</div>
+      <div class="stats-block">
+        <div class="stat-row">
+          <span class="stat-label">Welding Skill</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
+          <span class="stat-val">90</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Theory Logic</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:95%"></div></div>
+          <span class="stat-val">95</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Level</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:55%"></div></div>
+          <span class="stat-val">55</span>
+        </div>
+      </div>
+      <div class="lore">Soms chaotisch aan de oppervlakte, maar puur genie zodra hij zijn vonk vindt bij het lassen en solderen.</div>
+      <div class="quest">Focus vasthouden & op taalgebruik letten in het heetst van de strijd</div>
+    </div>
+
+    <!-- MATTIS -->
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="avatar" style="background: linear-gradient(135deg, #00c853, #00AFFF)">M</div>
+        <div>
+          <div class="card-name">Mattis</div>
+          <div class="card-class">Growth Legend</div>
+        </div>
+      </div>
+      <div class="badge">🌟 Master Green Legend</div>
+      <div class="stats-block">
+        <div class="stat-row">
+          <span class="stat-label">Level</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:99%; background: linear-gradient(90deg,#00c853,#00AFFF)"></div></div>
+          <span class="stat-val">99</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Stealth Skill</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:100%; background: linear-gradient(90deg,#00c853,#00AFFF)"></div></div>
+          <span class="stat-val">100</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Respect</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:100%; background: linear-gradient(90deg,#00c853,#00AFFF)"></div></div>
+          <span class="stat-val">100</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Confidence</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:90%; background: linear-gradient(90deg,#00c853,#00AFFF)"></div></div>
+          <span class="stat-val">90</span>
+        </div>
+      </div>
+      <div class="lore">Begon stil en timide in september, transformeerde tot een zelfverzekerde, slimme gokart-bouwer.</div>
+      <div class="quest">Echte eindbaas-status bereiken</div>
+    </div>
+
+    <!-- MILAN -->
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="avatar" style="background: linear-gradient(135deg, #FF6B00, #FF2EB3)">M</div>
+        <div>
+          <div class="card-name">Milan</div>
+          <div class="card-class">De Onvoorspelbare Kracht</div>
+        </div>
+      </div>
+      <div class="badge">💥 Potential Power</div>
+      <div class="stats-block">
+        <div class="stat-row">
+          <span class="stat-label">Level</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:70%; background: linear-gradient(90deg,#FF6B00,#FF2EB3)"></div></div>
+          <span class="stat-val">70</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Productiviteit</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:100%; background: linear-gradient(90deg,#FF6B00,#FF2EB3)"></div></div>
+          <span class="stat-val">100</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Energy</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:90%; background: linear-gradient(90deg,#FF6B00,#FF2EB3)"></div></div>
+          <span class="stat-val">90</span>
+        </div>
+      </div>
+      <div class="lore">Bliksemsnel en ontzettend capabel, een absolute krachtpatser in de werkplaats als de focus goed zit.</div>
+      <div class="quest">Consistentie in houding en inzet</div>
+    </div>
+
+    <!-- MATTEO -->
+    <div class="hero-card">
+      <div class="card-header">
+        <div class="avatar" style="background: linear-gradient(135deg, #FF2EB3, #B100FF)">MT</div>
+        <div>
+          <div class="card-name">Matteo</div>
+          <div class="card-class">The New Kid Hero</div>
+        </div>
+      </div>
+      <div class="badge">🏎️ Go-Kart Pilot</div>
+      <div class="stats-block">
+        <div class="stat-row">
+          <span class="stat-label">Metal Working</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:80%"></div></div>
+          <span class="stat-val">80</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Auto Passion</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          <span class="stat-val">100</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Curiosity</span>
+          <div class="stat-bar"><div class="stat-fill" style="width:90%"></div></div>
+          <span class="stat-val">90</span>
+        </div>
+      </div>
+      <div class="lore">Stroomde later in maar maakte meteen indruk met zijn passie voor metaal, techniek en auto's.</div>
+      <div class="quest">Geduld bij de fijne afwerking & zelfstandigheid</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WETTEN -->
+<section>
+  <div class="section-label">De Wetten</div>
+  <h2 class="section-title">Werkplaats <em>Regels</em></h2>
+  <div class="rules-grid">
+    <div class="rule-card">
+      <div class="rule-id">VGM_01</div>
+      <h3>🟡 Veiligheid is de Wet</h3>
+      <p>Geen suggestie, maar een absolute wet. PBM verplicht. Altijd. Geen uitzonderingen.</p>
+    </div>
+    <div class="rule-card purple">
+      <div class="rule-id">LOG_02</div>
+      <h3>✏️ Eerst tekenen, dan bouwen</h3>
+      <p>De Gouden Tip van Jaren: Als je tekening klopt, klopt je werkstuk ook.</p>
+    </div>
+    <div class="rule-card pink">
+      <div class="rule-id">EDU_03</div>
+      <h3>💡 Foutjes maken mag</h3>
+      <p>Van schroot naar schat. Techniek vereist meedogenloos veel geduld.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- REWARDS -->
+<section>
+  <div class="section-label">XP Systeem</div>
+  <h2 class="section-title">Beloningen & <em>Titels</em></h2>
+  <div class="rewards-row">
+    <div class="reward-card">
+      <div class="reward-icon">🥇</div>
+      <div class="reward-xp">90+ XP</div>
+      <div class="reward-title">Gereedschapsheld van de dag</div>
+    </div>
+    <div class="reward-card">
+      <div class="reward-icon">🥈</div>
+      <div class="reward-xp">60–79 XP</div>
+      <div class="reward-title">Stroommeesters</div>
+    </div>
+    <div class="reward-card">
+      <div class="reward-icon">🥉</div>
+      <div class="reward-xp">40–59 XP</div>
+      <div class="reward-title">Junior Elektricien</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Gemaakt met ❤️ door <strong>Logic Connections</strong> · VTI Oostende · 2025–2026</p>
+  <p style="margin-top:0.5rem; font-size:0.75rem;">Missie Volbracht · Level 71 · OV4 Legends</p>
+</footer>
+
+</body>
+</html>
